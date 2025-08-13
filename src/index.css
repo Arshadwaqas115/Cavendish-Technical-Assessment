@@ -1,0 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Light theme only */
+:root {
+  --background: 255 255 255;
+  --foreground: 10 10 10;
+  --muted: 244 244 245;
+  --border: 228 228 231;
+  color-scheme: light;
+}
+
+html, body, #root { height: 100%; }
+body { background-color: rgb(var(--background)); color: rgb(var(--foreground)); }
+
+/* Utility helpers */
+.bg-background { background-color: rgb(var(--background)); }
+.text-foreground { color: rgb(var(--foreground)); }
+.border { border-color: rgb(var(--border)); }
+.bg-muted { background-color: rgb(var(--muted)); }
+
+/* --- Cursor stability guards (fixes flicker) --- */
+button, [role="button"] { cursor: pointer !important; }
+button *, [role="button"] * { cursor: inherit !important; }
